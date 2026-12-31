@@ -25,3 +25,26 @@ git clone git@github.com:Garfield247/agent-skill-ui-layout.git .agents/skills/ui
 
 ## 📄 开源协议 (License)
 本项目采用 [MIT License](LICENSE) 授权。
+
+## 🛡️ 配套自动化门禁 Hooks（可选增强，自包含零依赖）
+
+本技能在 `scripts/check_frontend_ui_guard.py`（及 `skills/ui-layout/scripts/check_frontend_ui_guard.py`）内置纯 Python 标准库前端 UI 门禁，在写入 React/Vue/HTML 文件时自动拦截混用 Emoji 代替矢量图标、原生 `<input type="date">` / `alert` 及高频排版反模式。
+
+若使用支持 `hooks.json` 的 Google Antigravity 环境，将以下配置合并至 `~/.gemini/config/hooks.json`（假设本仓克隆于 `~/.gemini/config/skills/ui-layout`）：
+
+```json
+{
+  "frontend-ui-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file|write_to_file|replace_file_content|multi_replace_file_content",
+        "hooks": [
+          { "type": "command", "command": "./skills/ui-layout/scripts/check_frontend_ui_guard.py", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}
+```
+
+> 全套全局规则、自动技能路由与完整 `hooks.json` 配置请参考 [Garfield247/gemini-config](https://github.com/Garfield247/gemini-config)。
